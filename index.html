@@ -22,51 +22,21 @@
       "@context": "https://schema.org",
       "@graph": [
         {
-          "@type": "Article",
-          "headline": "Cara Memenuhi Kebutuhan Protein Harian Praktis dengan Dada Ayam Fillet Kemasan Presisi",
-          "description": "Panduan memenuhi kebutuhan protein harian menggunakan dada ayam fillet marinasi rendah lemak dalam kemasan vakum presisi 100g, 150g, dan 200g tanpa pengawet.",
-          "author": {
-            "@type": "Organization",
-            "name": "Provit",
-            "url": "https://gaahnafmer29-creator.github.io/Provit/"
-          },
-          "publisher": {
-            "@type": "Organization",
-            "name": "Provit"
-          },
-          "mainEntityOfPage": {
-            "@type": "WebPage",
-            "@id": "https://gaahnafmer29-creator.github.io/Provit/"
-          }
+          "@type": "Organization",
+          "name": "Provit",
+          "url": "https://gaahnafmer29-creator.github.io/Provit/",
+          "logo": "https://gaahnafmer29-creator.github.io/Provit/logo.png",
+          "sameAs": [
+            "https://wa.me/201507035950",
+            "https://www.instagram.com/kangasepresto?utm_source=ig_web_button_share_sheet&jplx=ZDNlZDc0MzIxNw==",
+            "https://www.tiktok.com/@kang.asep.resto2?_r=1&_t=ZS-9BoY5Bthv9A"
+          ]
         },
         {
-          "@type": "FAQPage",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "Berapa kandungan protein dalam 1 kemasan dada ayam fillet Provit?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Dalam kondisi segar, 100 gram dada ayam fillet mengandung sekitar 31 gram protein. Kemasan 100g menyuplai sekitar 31g protein, kemasan 150g sekitar 46,5g protein, dan kemasan 200g sekitar 62g protein."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Berapa lama daya tahan dada ayam fillet kemasan vakum?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Jika disimpan dalam kondisi beku di freezer dengan kemasan vakum yang masih tertutup rapat, dada ayam fillet dapat bertahan untuk kebutuhan stok harian hingga mingguan tanpa mengurangi kualitas rasa maupun teksturnya."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Bagaimana cara menentukan ukuran kemasan yang sesuai dengan target diet?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Gunakan fitur Kalkulator Nutrisi Provit dengan memasukkan jenis kelamin, usia, berat badan, tinggi badan, tingkat aktivitas fisik, serta target berat badan untuk mendapatkan rekomendasi jumlah porsi dan ukuran kemasan harian yang sesuai."
-              }
-            }
-          ]
+          "@type": "WebSite",
+          "name": "Provit",
+          "url": "https://gaahnafmer29-creator.github.io/Provit/",
+          "inLanguage": "id"
         }
       ]
     }
@@ -797,6 +767,7 @@
         let selectedLocation = null;
         let pickerMap = null;
         let googleTileLayer = null;
+        let fallbackTileLayer = null;
         let pickerDraft = null;
         let reverseTimer = null;
         let reverseAbort = null;
@@ -813,6 +784,7 @@
             roadmap: 'https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}&hl=id',
             hybrid: 'https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}&hl=id'
         };
+        const FALLBACK_TILE_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 
         function buildGoogleMapsUrl(lat, lng) {
             return `https://www.google.com/maps/search/?api=1&query=${Number(lat).toFixed(6)},${Number(lng).toFixed(6)}`;
@@ -869,10 +841,21 @@
 
             if (!pickerMap) {
                 pickerMap = L.map('map-picker', { zoomControl: false }).setView(CAIRO_CENTER, 15);
+                fallbackTileLayer = L.tileLayer(FALLBACK_TILE_URL, {
+                    maxZoom: 19,
+                    opacity: 0.35,
+                    attribution: '&copy; OpenStreetMap'
+                }).addTo(pickerMap);
                 googleTileLayer = L.tileLayer(GOOGLE_TILE_URLS.roadmap, {
                     maxZoom: 20,
                     attribution: 'Data Peta &copy; Google Maps'
                 }).addTo(pickerMap);
+                googleTileLayer.on('tileerror', () => {
+                    if (fallbackTileLayer) fallbackTileLayer.setOpacity(1);
+                });
+                googleTileLayer.on('tileload', () => {
+                    if (fallbackTileLayer) fallbackTileLayer.setOpacity(0.35);
+                });
                 pickerMap.on('movestart', () => {
                     setPinSearchingState(true, 'Titik pengantaran', 'Menggeser peta...');
                 });
@@ -1034,7 +1017,7 @@
             if (reverseAbort) reverseAbort.abort();
             reverseAbort = new AbortController();
             try {
-                const url = `${NOMINATIM}/reverse?format=json&zoom=18&addressdetails=1&accept-language=id&lat=${lat}&lon=${lng}`;
+                const url = `${NOMINATIM}/reverse?format=json&zoom=18&addressdetails=1&accept-language=id,en&lat=${lat}&lon=${lng}`;
                 const res = await fetch(url, { signal: reverseAbort.signal });
                 const data = await res.json();
                 if (pickerDraft && pickerDraft.lat === lat && pickerDraft.lng === lng) {
@@ -1067,7 +1050,7 @@
                 return;
             }
             try {
-                const url = `${NOMINATIM}/search?format=json&limit=5&countrycodes=eg&accept-language=id&q=${encodeURIComponent(q)}`;
+                const url = `${NOMINATIM}/search?format=json&limit=5&countrycodes=eg&accept-language=id,en&q=${encodeURIComponent(q)}`;
                 const res = await fetch(url);
                 const data = await res.json();
                 renderSearchResults(data);

@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katalog Makanan — Dada Ayam Fillet 100g, 150g & 200g | Provit</title>
+    <meta name="description" content="Pesan dada ayam fillet marinasi rendah lemak kemasan vakum presisi 100g, 150g & 200g (~31g protein/100g) dalam varian Ayam Ketumbar, Ayam Bawang & Ayam Rempah.">
+    <meta name="keywords" content="katalog makanan, dada ayam fillet, dada ayam 100g, dada ayam 150g, dada ayam 200g, paket stok mingguan, Provit">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://gaahnafmer29-creator.github.io/Provit/makanan.html">
+    <link rel="icon" href="logo.png">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Katalog Makanan — Dada Ayam Fillet 100g, 150g & 200g | Provit">
+    <meta property="og:description" content="Dada ayam fillet marinasi rendah lemak kemasan vakum presisi 100g, 150g & 200g (~31g protein/100g) tanpa pengawet.">
+    <meta property="og:url" content="https://gaahnafmer29-creator.github.io/Provit/makanan.html">
+    <meta property="og:type" content="website">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Leaflet JS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #eff6ff;
+            color: #0f172a;
+            overflow-x: hidden;
+        }
+        .page-view {
+            animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .leaflet-control-attribution {
+            font-size: 10px !important;
+            background: rgba(255, 255, 255, 0.85) !important;
+            border-top-left-radius: 8px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-blue-200 selection:text-blue-900">
+
+    <!-- Container Notifikasi Toast -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-[70] flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-blue-200/80 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-2.5 text-left group focus:outline-none">
+                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-blue-600 to-blue-800 flex items-center justify-center text-white shadow-md shadow-blue-600/20 group-hover:scale-105 transition-transform">
+                    <i data-lucide="flame" class="w-6 h-6 text-sky-300 fill-sky-300"></i>
+                </div>
+                <div>
+                    <span class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-slate-900 block leading-none">
+                        <span class="text-blue-600">Provit</span>
+                    </span>
+                </div>
+            </a>
+
+            <div class="flex items-center gap-2.5">
+                <a href="produk-kami.html" id="header-back-btn" class="inline-flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 px-3.5 py-2.5 rounded-2xl font-semibold text-xs sm:text-sm transition-all">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                    <span>Katalog</span>
+                </a>
+                <button onclick="toggleCartDrawer(true)" aria-label="Keranjang Belanja" class="relative flex items-center gap-2 bg-blue-50 hover:bg-blue-100 active:scale-95 text-blue-800 border border-blue-200 px-3.5 py-2.5 rounded-2xl font-semibold text-sm transition-all">
+                    <i data-lucide="shopping-bag" class="w-5 h-5 text-blue-600"></i>
+                    <span id="cart-badge" class="bg-sky-500 text-white text-xs font-bold px-2 py-0.5 rounded-full shadow-sm">
+                        0
+                    </span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== AREA KONTEN UTAMA ==================== -->
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 sm:px-6 pt-8 sm:pt-12 pb-8 sm:pb-12">
+
+        <section id="view-menu" class="page-view space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                    <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider bg-blue-100 text-blue-800 px-3 py-1 rounded-full mb-2">
+                        Katalog Makanan
+                    </span>
+                    <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900">Makanan</h1>
+                    <p class="text-sm text-slate-600 mt-1">Pilih ukuran dada ayam fillet &amp; varian rasa favoritmu, lalu masukkan ke keranjang.</p>
+                </div>
+                <a href="kalkulator-nutrisi.html" class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-blue-700 bg-blue-100/80 hover:bg-blue-100 px-4 py-2.5 rounded-2xl transition-colors self-start sm:self-auto">
+                    <i data-lucide="calculator" class="w-4 h-4"></i>
+                    <span>Bingung pilih ukuran? Cek Kalkulator</span>
+                </a>
+            </div>
+
+            <!-- Grid Produk 100g, 150g & 200g -->
+            <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+
+            <!-- Paket Stok Mingguan (7 Hari) -->
+            <div class="bg-gradient-to-r from-blue-900 to-blue-800 text-white rounded-3xl p-6 sm:p-8 shadow-lg">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-5">
+                    <div class="space-y-2 max-w-2xl">
+                        <span class="inline-block text-[11px] font-bold uppercase tracking-wider bg-sky-400/20 text-sky-300 px-3 py-1 rounded-full">
+                            Hemat &amp; Praktis • Stok 7 Hari
+                        </span>
+                        <h2 class="font-display font-extrabold text-xl sm:text-2xl">
+                            Paket Stok Mingguan (7 Pack)
+                        </h2>
+                        <p class="text-xs sm:text-sm text-blue-100/90 leading-relaxed">
+                            Cocok untuk meal prep 1 minggu penuh. Pilih ukuran &amp; rasa di bawah lalu masukkan 7 pack sekaligus ke keranjang.
+                        </p>
+                        <div id="weekly-flavor-group" class="flex flex-wrap gap-2 pt-1"></div>
+                    </div>
+                    <div class="flex flex-col sm:flex-row md:flex-col gap-2.5 shrink-0">
+                        <button onclick="addWeeklyBundle('dada-fillet-150')" class="bg-sky-400 hover:bg-sky-300 text-slate-950 font-display font-extrabold text-xs sm:text-sm px-5 py-3 rounded-2xl shadow-md transition-all active:scale-95">
+                            + 7x 150g (LE 455)
+                        </button>
+                        <button onclick="addWeeklyBundle('dada-fillet-200')" class="bg-white/15 hover:bg-white/25 text-white font-display font-bold text-xs sm:text-sm px-5 py-3 rounded-2xl border border-white/20 transition-all active:scale-95">
+                            + 7x 200g (LE 595)
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-white border-t border-blue-100 py-6 mt-8">
+        <p class="max-w-5xl mx-auto px-4 sm:px-6 text-center text-xs sm:text-sm text-slate-500 font-medium">
+            © 2026 <strong class="text-slate-800">Provit</strong>. Dada Ayam Fillet 100g, 150g & 200g.
+        </p>
+    </footer>
+
+    <!-- ==================== CART OVERLAY & SLIDE-OVER DRAWER ==================== -->
+    <div id="cart-overlay" onclick="toggleCartDrawer(false)" class="fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-xs hidden transition-opacity"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-white shadow-2xl translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="px-5 py-4 border-b border-blue-200 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center">
+                    <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h2 class="font-display font-bold text-base text-slate-900">Keranjang Pemesanan</h2>
+                    <p class="text-[11px] text-slate-500">Provit</p>
+                </div>
+            </div>
+            <button onclick="toggleCartDrawer(false)" aria-label="Tutup Keranjang" class="w-9 h-9 rounded-xl hover:bg-slate-100 flex items-center justify-center text-slate-500">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <div class="flex-1 overflow-y-auto p-5 space-y-5">
+            <div id="cart-items-container" class="space-y-3"></div>
+
+            <div class="pt-4 border-t border-blue-200 space-y-3.5">
+                <h3 class="font-display font-bold text-sm text-slate-900">Data Customer & Pengiriman</h3>
+
+                <div>
+                    <label for="cust-name" class="block text-xs font-bold text-slate-600 mb-1">Nama Customer *</label>
+                    <input type="text" id="cust-name" placeholder="Contoh: Budi Santoso" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-blue-200 text-sm text-slate-900 focus:outline-none focus:border-blue-500 focus:bg-white">
+                </div>
+
+                <div>
+                    <label for="cust-phone" class="block text-xs font-bold text-slate-600 mb-1">Nomor WhatsApp / HP *</label>
+                    <input type="tel" id="cust-phone" placeholder="Contoh: +201012345678" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-blue-200 text-sm text-slate-900 focus:outline-none focus:border-blue-500 focus:bg-white">
+                </div>
+
+                <div>
+                    <label for="cust-address" class="block text-xs font-bold text-slate-600 mb-1">Alamat Lengkap *</label>
+                    <textarea id="cust-address" rows="2" placeholder="Jalan, nomor bangunan, lantai, distrik, kota..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-blue-200 text-sm text-slate-900 focus:outline-none focus:border-blue-500 focus:bg-white"></textarea>
+                </div>
+
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between">
+                        <label class="block text-xs font-bold text-slate-600">Lokasi Pengantaran (Google Maps) *</label>
+                        <a id="gmaps-preview-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden text-[11px] font-bold text-blue-600 hover:underline flex items-center gap-1">
+                            <span>Buka di Google Maps</span>
+                            <i data-lucide="external-link" class="w-3 h-3"></i>
+                        </a>
+                    </div>
+                    <button type="button" onclick="openMapPicker()" class="w-full py-3 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-bold text-sm flex items-center justify-center gap-2 transition-all shadow-sm">
+                        <i data-lucide="map-pin" class="w-4 h-4"></i>
+                        <span>Pilih Titik di Google Maps</span>
+                    </button>
+                    <p id="location-status" class="text-[11px] text-slate-500 leading-relaxed">Belum ada titik lokasi dipilih.</p>
+                </div>
+
+                <div>
+                    <label for="order-note" class="block text-xs font-bold text-slate-600 mb-1">Catatan Tambahan (Opsional)</label>
+                    <input type="text" id="order-note" placeholder="Contoh: Kirim pagi / titip satpam" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-blue-200 text-sm text-slate-900 focus:outline-none focus:border-blue-500 focus:bg-white">
+                </div>
+            </div>
+        </div>
+
+        <div class="p-5 border-t border-blue-200 bg-slate-50 space-y-4">
+            <div class="space-y-1.5 text-xs">
+                <div class="flex justify-between text-slate-600">
+                    <span>Total Berat Fillet</span>
+                    <span class="font-bold text-slate-800"><span id="cart-total-weight">0</span>g</span>
+                </div>
+                <div class="flex justify-between text-slate-600">
+                    <span>Total Estimasi Protein</span>
+                    <span class="font-bold text-blue-700"><span id="cart-total-protein">0</span>g Protein</span>
+                </div>
+                <div class="flex justify-between text-sm font-display font-extrabold text-slate-900 pt-2 border-t border-blue-200">
+                    <span>Total Pembayaran</span>
+                    <span id="cart-total-price" class="text-lg text-blue-700">LE 0</span>
+                </div>
+            </div>
+
+            <button id="checkout-wa-btn" onclick="checkoutWhatsApp()" disabled class="w-full bg-blue-600 hover:bg-blue-700 disabled:bg-slate-300 disabled:cursor-not-allowed active:scale-[0.99] text-white font-display font-bold text-sm py-3.5 px-4 rounded-2xl shadow-lg shadow-blue-600/20 flex items-center justify-center gap-2 transition-all">
+                <i data-lucide="send" class="w-4 h-4"></i>
+                <span>Pesan Sekarang via WhatsApp</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- ==================== MODAL PILIH LOKASI GOOGLE MAPS ==================== -->
+    <div id="map-modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-slate-950/60 p-4">
+        <div class="bg-white rounded-3xl w-full max-w-lg overflow-hidden shadow-2xl flex flex-col max-h-[92vh]">
+            <div class="p-4 border-b border-blue-200 space-y-3">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center">
+                            <i data-lucide="map" class="w-4 h-4"></i>
+                        </span>
+                        <h3 class="font-display font-bold text-base text-slate-900">Google Maps — Titik Pengantaran</h3>
+                    </div>
+                    <button type="button" onclick="closeMapPicker()" aria-label="Tutup peta" class="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-500">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                <div class="relative">
+                    <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                    <input type="search" id="map-search" placeholder="Cari jalan, gedung, atau distrik di Google Maps..." class="w-full pl-9 pr-3.5 py-2.5 rounded-xl bg-slate-50 border border-blue-200 text-sm text-slate-900 focus:outline-none focus:border-blue-500 focus:bg-white">
+                </div>
+                <div id="map-search-results" class="hidden max-h-40 overflow-y-auto rounded-xl border border-blue-200 divide-y divide-slate-100 bg-white shadow-lg"></div>
+            </div>
+
+            <div class="relative flex-1 min-h-[360px]">
+                <div id="map-picker" class="absolute inset-0"></div>
+
+                <div class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center z-[1000] -mt-12">
+                    <div id="pin-bubble" class="mb-1.5 bg-slate-900/95 text-white px-3.5 py-2 rounded-2xl shadow-xl border border-white/15 text-center max-w-[240px]">
+                        <span id="pin-bubble-label" class="text-[10px] font-bold uppercase tracking-wider text-sky-400 block leading-tight">Titik pengantaran</span>
+                        <span id="pin-bubble-street" class="text-xs font-semibold text-white block truncate mt-0.5">Geser peta untuk memilih</span>
+                    </div>
+                    <div class="relative flex items-center justify-center">
+                        <span id="pin-loading-ring" class="hidden absolute w-11 h-11 rounded-full border-2 border-blue-500/40 border-t-blue-600 animate-spin"></span>
+                        <div class="w-9 h-9 rounded-full bg-slate-900 text-white shadow-lg flex items-center justify-center border-2 border-white">
+                            <i data-lucide="map-pin" class="w-5 h-5 text-red-500 fill-red-500"></i>
+                        </div>
+                    </div>
+                    <div class="w-1 h-2.5 bg-slate-900 rounded-b-full -mt-0.5"></div>
+                </div>
+
+                <div id="map-layer-switcher" class="absolute top-3 right-3 z-[1000] bg-white rounded-xl shadow-md border border-blue-200 overflow-hidden flex text-xs font-bold transition-all">
+                    <button type="button" id="btn-layer-roadmap" onclick="setGoogleMapLayer('roadmap')" class="px-3 py-2 bg-blue-600 text-white transition-colors">
+                        Peta
+                    </button>
+                    <button type="button" id="btn-layer-hybrid" onclick="setGoogleMapLayer('hybrid')" class="px-3 py-2 bg-white text-slate-700 hover:bg-slate-50 transition-colors">
+                        Satelit
+                    </button>
+                </div>
+
+                <div id="gps-banner-box" class="hidden absolute top-3 left-3 right-3 z-[1001] bg-amber-500 text-slate-950 rounded-2xl p-3.5 shadow-xl flex items-center justify-between gap-3">
+                    <div class="flex items-start gap-2.5">
+                        <span class="w-8 h-8 rounded-xl bg-slate-950/15 flex items-center justify-center shrink-0 mt-0.5">
+                            <i data-lucide="locate-off" class="w-4 h-4"></i>
+                        </span>
+                        <div>
+                            <span id="gps-banner-title" class="font-display font-extrabold text-xs sm:text-sm block leading-tight">Aktifkan lokasi Anda atau pilih manual</span>
+                            <span id="gps-banner-sub" class="text-[11px] text-slate-900/90 font-medium block mt-0.5 leading-snug">Nyalakan GPS perangkat Anda untuk deteksi otomatis, atau geser peta secara manual.</span>
+                        </div>
+                    </div>
+                    <button type="button" onclick="useManualMapMode()" class="shrink-0 py-2 px-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-[0.98] text-white font-bold text-xs transition-all">
+                        Pilih Manual
+                    </button>
+                </div>
+
+                <button type="button" onclick="requestAndCenterGPS(false)" aria-label="Ke lokasi saya" class="absolute bottom-24 right-3 z-[1000] w-11 h-11 rounded-full bg-white shadow-lg border border-blue-200 text-blue-600 flex items-center justify-center hover:bg-blue-50 active:scale-95 transition-all">
+                    <i data-lucide="navigation" class="w-5 h-5 fill-blue-600/15"></i>
+                </button>
+
+                <div class="absolute bottom-3 left-3 right-3 z-[1000] bg-white/95 backdrop-blur-md rounded-xl shadow-lg p-3 border border-blue-100">
+                    <div class="flex items-center justify-between gap-2">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-blue-600">Alamat Titik Terpilih</p>
+                        <span id="map-coords-label" class="text-[10px] font-mono text-slate-500">30.044400, 31.235700</span>
+                    </div>
+                    <p id="map-address" class="text-xs font-semibold text-slate-800 mt-0.5 line-clamp-2">Geser peta untuk menyesuaikan titik pengantaran.</p>
+                </div>
+            </div>
+
+            <div class="p-4 space-y-3 border-t border-blue-200 bg-slate-50/70">
+                <input type="text" id="map-detail" placeholder="Nomor bangunan / lantai / patokan (opsional)" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-blue-200 text-sm text-slate-900 focus:outline-none focus:border-blue-500">
+                <button type="button" id="map-confirm-btn" onclick="confirmMapPicker()" disabled class="w-full bg-blue-600 hover:bg-blue-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-display font-bold text-sm py-3.5 rounded-2xl shadow-md shadow-blue-600/20 transition-all">
+                    Konfirmasi Titik Pengantaran
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        const WHATSAPP_NUMBER = '201507035950';
+        const STORAGE_KEYS = {
+            CART: 'provit_cart_v1',
+            CUSTOMER: 'provit_customer_v1',
+            LOCATION: 'provit_location_v1'
+        };
+
+        const EMPTY_CART_HTML = `
+            <div class="h-full flex flex-col items-center justify-center text-center py-12 space-y-3">
+                <div class="w-16 h-16 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center">
+                    <i data-lucide="shopping-bag" class="w-8 h-8"></i>
+                </div>
+                <div>
+                    <p class="font-display font-bold text-slate-800">Keranjang masih kosong</p>
+                    <p class="text-xs text-slate-500 mt-1 max-w-xs">Pilih dada ayam fillet favoritmu di katalog Makanan atau gunakan Kalkulator Nutrisi.</p>
+                </div>
+                <button type="button" onclick="scrollToProductsFromEmptyCart()" class="mt-2 inline-block bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition-colors">
+                    Lihat Makanan
+                </button>
+            </div>
+        `;
+
+        const FLAVORS = ['Ayam Ketumbar', 'Ayam Bawang', 'Ayam Rempah'];
+
+        const PRODUCTS = [
+            {
+                id: 'dada-fillet-100',
+                name: 'Dada Ayam Fillet',
+                weight: 100,
+                protein: 31,
+                calories: 165,
+                price: 45,
+                badge: '100g',
+                desc: 'Pas untuk 1x makan ringan atau tambahan protein harian.',
+                image: 'https://i.ibb.co/XrKWSPK8/100gram.jpg'
+            },
+            {
+                id: 'dada-fillet-150',
+                name: 'Dada Ayam Fillet',
+                weight: 150,
+                protein: 46.5,
+                calories: 248,
+                price: 65,
+                badge: '150g',
+                desc: 'Porsi sedang paling favorit untuk makan siang & malam.',
+                image: 'https://i.ibb.co/BV5sT7G0/150gram.jpg'
+            },
+            {
+                id: 'dada-fillet-200',
+                name: 'Dada Ayam Fillet',
+                weight: 200,
+                protein: 62,
+                calories: 330,
+                price: 85,
+                badge: '200g',
+                desc: 'Porsi ekstra tinggi protein untuk target otot & fitness maksimal.',
+                image: 'https://i.ibb.co/pv959npv/200gram.jpg'
+            }
+        ];
+
+        const productFlavors = {};
+        PRODUCTS.forEach(p => {
+            productFlavors[p.id] = FLAVORS[0];
+        });
+        let weeklyFlavor = FLAVORS[0];
+        let cart = [];
+
+        const findProduct = id => PRODUCTS.find(p => p.id === id);
+        const getValue = id => document.getElementById(id).value.trim();
+        const setText = (id, text) => {
+            const el = document.getElementById(id);
+            if (el) el.textContent = text;
+        };
+
+        function formatPrice(amount) {
+            return 'LE ' + Number(amount || 0).toLocaleString('en-US');
+        }
+
+        function scrollToProductsFromEmptyCart() {
+            toggleCartDrawer(false);
+            setTimeout(() => {
+                document.getElementById('menu-grid')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 120);
+        }
+
+        function saveCartToStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEYS.CART, JSON.stringify(cart));
+            } catch (e) {}
+        }
+
+        function loadCartFromStorage() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEYS.CART);
+                cart = raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                cart = [];
+            }
+        }
+
+        function saveCustomerFieldsToStorage() {
+            try {
+                const payload = {
+                    name: document.getElementById('cust-name')?.value || '',
+                    phone: document.getElementById('cust-phone')?.value || '',
+                    address: document.getElementById('cust-address')?.value || '',
+                    note: document.getElementById('order-note')?.value || ''
+                };
+                localStorage.setItem(STORAGE_KEYS.CUSTOMER, JSON.stringify(payload));
+            } catch (e) {}
+        }
+
+        function loadCustomerFieldsFromStorage() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEYS.CUSTOMER);
+                if (!raw) return;
+                const data = JSON.parse(raw);
+                if (data.name && document.getElementById('cust-name')) document.getElementById('cust-name').value = data.name;
+                if (data.phone && document.getElementById('cust-phone')) document.getElementById('cust-phone').value = data.phone;
+                if (data.address && document.getElementById('cust-address')) document.getElementById('cust-address').value = data.address;
+                if (data.note && document.getElementById('order-note')) document.getElementById('order-note').value = data.note;
+            } catch (e) {}
+        }
+
+        function loadLocationFromStorage() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEYS.LOCATION);
+                if (!raw) return;
+                const loc = JSON.parse(raw);
+                if (loc && typeof loc.lat === 'number' && typeof loc.lng === 'number') {
+                    saveLocation(loc, false);
+                }
+            } catch (e) {}
+        }
+
+        function resetCartAndCustomerAfterCheckout() {
+            cart = [];
+            saveCartToStorage();
+            updateCartUI();
+
+            selectedLocation = null;
+            pickerDraft = null;
+            try {
+                localStorage.removeItem(STORAGE_KEYS.CUSTOMER);
+                localStorage.removeItem(STORAGE_KEYS.LOCATION);
+            } catch (e) {}
+
+            ['cust-name', 'cust-phone', 'cust-address', 'order-note', 'map-detail'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.value = '';
+            });
+
+            setText('location-status', 'Belum ada titik lokasi dipilih.');
+            const previewLink = document.getElementById('gmaps-preview-link');
+            if (previewLink) {
+                previewLink.href = '#';
+                previewLink.classList.add('hidden');
+                previewLink.classList.remove('inline-flex');
+            }
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+
+            const isWarning = type === 'warning';
+            const toast = document.createElement('div');
+            toast.className = `${isWarning ? 'bg-amber-500 text-slate-950' : 'bg-slate-900 text-white'} px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-semibold flex items-center gap-2.5 transition-all duration-300 pointer-events-auto`;
+            toast.innerHTML = `
+                <i data-lucide="${isWarning ? 'alert-circle' : 'check-circle-2'}" class="w-4 h-4 shrink-0"></i>
+                <span>${message}</span>
+            `;
+
+            container.appendChild(toast);
+            lucide.createIcons();
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(8px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        // ==================== KATALOG MAKANAN ====================
+        function selectProductFlavor(productId, flavor) {
+            productFlavors[productId] = flavor;
+            renderProducts();
+        }
+
+        function selectWeeklyFlavor(flavor) {
+            weeklyFlavor = flavor;
+            renderWeeklyFlavorGroup();
+        }
+
+        function renderWeeklyFlavorGroup() {
+            const container = document.getElementById('weekly-flavor-group');
+            if (!container) return;
+            container.innerHTML = FLAVORS.map(flavor => {
+                const active = flavor === weeklyFlavor;
+                return `
+                    <button type="button" onclick="selectWeeklyFlavor('${flavor}')" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition-all ${active ? 'bg-white text-blue-900 border-white shadow-sm' : 'bg-blue-950/40 text-blue-100 border-white/20 hover:bg-blue-950/70'}">
+                        ${flavor}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('menu-grid');
+            if (!grid) return;
+
+            grid.innerHTML = PRODUCTS.map(product => {
+                const chosenFlavor = productFlavors[product.id] || FLAVORS[0];
+                const flavorButtons = FLAVORS.map(flavor => {
+                    const isSelected = flavor === chosenFlavor;
+                    return `
+                        <button type="button" onclick="selectProductFlavor('${product.id}', '${flavor}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold border transition-all ${isSelected ? 'bg-blue-600 text-white border-blue-600 shadow-xs' : 'bg-slate-50 text-slate-700 border-blue-200 hover:border-blue-400'}">
+                            ${flavor}
+                        </button>
+                    `;
+                }).join('');
+
+                return `
+                    <div class="bg-white rounded-3xl border border-blue-200/80 shadow-sm hover:shadow-xl hover:shadow-blue-600/10 transition-all duration-300 overflow-hidden flex flex-col justify-between">
+                        <div>
+                            <div class="relative h-48 bg-blue-50 overflow-hidden">
+                                <img 
+                                    src="${product.image}" 
+                                    alt="${product.name} ${product.badge}" 
+                                    onerror="this.onerror=null; this.src='https://placehold.co/600x400/eff6ff/1d4ed8?text=Provit+${product.badge}';"
+                                    class="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-500"
+                                >
+                                <span class="absolute top-3 left-3 bg-slate-900/90 text-white font-display font-extrabold text-xs px-3 py-1 rounded-full shadow-sm">
+                                    Kemasan ${product.badge}
+                                </span>
+                            </div>
+
+                            <div class="p-5 space-y-3">
+                                <div class="flex items-start justify-between gap-2">
+                                    <h2 class="font-display font-extrabold text-lg text-slate-900 leading-snug">
+                                        ${product.name} <span class="text-blue-600">${product.badge}</span>
+                                    </h2>
+                                    <span class="font-display font-extrabold text-base text-blue-700 shrink-0">
+                                        ${formatPrice(product.price)}
+                                    </span>
+                                </div>
+
+                                <p class="text-xs text-slate-600 leading-relaxed">
+                                    ${product.desc}
+                                </p>
+
+                                <div class="flex items-center gap-2 text-[11px] font-bold text-blue-800 bg-blue-50/90 px-3 py-2 rounded-xl border border-blue-100">
+                                    <span>~${product.protein}g Protein</span>
+                                    <span>•</span>
+                                    <span>~${product.calories} kkal</span>
+                                </div>
+
+                                <div class="space-y-1.5 pt-1">
+                                    <span class="block text-[11px] font-bold text-slate-600">Pilih Rasa:</span>
+                                    <div class="flex flex-wrap gap-1.5">
+                                        ${flavorButtons}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="px-5 pb-5 pt-2">
+                            <button type="button" onclick="addToCart('${product.id}', 1, true, '${chosenFlavor}')" class="w-full bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-display font-bold text-sm py-3 px-4 rounded-2xl shadow-md shadow-blue-600/20 flex items-center justify-center gap-2 transition-all">
+                                <i data-lucide="plus" class="w-4 h-4"></i>
+                                <span>Tambah ke Keranjang</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        function addWeeklyBundle(productId) {
+            const prod = findProduct(productId);
+            if (!prod) return;
+            addToCart(productId, 7, false, weeklyFlavor);
+            showToast(`Paket Stok 7x ${prod.badge} (${weeklyFlavor}) masuk keranjang!`);
+        }
+
+        // ==================== KERANJANG BELANJA ====================
+        function addToCart(productId, qty = 1, notify = true, flavor = FLAVORS[0]) {
+            const key = `${productId}__${flavor}`;
+            const existing = cart.find(item => item.key === key);
+            if (existing) {
+                existing.qty += qty;
+            } else {
+                cart.push({ key, productId, flavor, qty });
+            }
+            saveCartToStorage();
+            updateCartUI();
+
+            if (notify) {
+                const prod = findProduct(productId);
+                showToast(`${prod.weight}g (${flavor}) ditambahkan!`);
+            }
+        }
+
+        function updateCartQty(key, delta) {
+            const idx = cart.findIndex(item => item.key === key);
+            if (idx === -1) return;
+
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) {
+                cart.splice(idx, 1);
+            }
+            saveCartToStorage();
+            updateCartUI();
+        }
+
+        function renderCartTotals(weight, protein, price) {
+            setText('cart-total-weight', weight.toLocaleString('id-ID'));
+            setText('cart-total-protein', protein.toLocaleString('id-ID'));
+            setText('cart-total-price', formatPrice(price));
+        }
+
+        function updateCartUI() {
+            const container = document.getElementById('cart-items-container');
+            const checkoutBtn = document.getElementById('checkout-wa-btn');
+
+            setText('cart-badge', cart.reduce((sum, item) => sum + item.qty, 0));
+            checkoutBtn.disabled = cart.length === 0;
+
+            if (cart.length === 0) {
+                container.innerHTML = EMPTY_CART_HTML;
+                renderCartTotals(0, 0, 0);
+                lucide.createIcons();
+                return;
+            }
+
+            let totalWeight = 0;
+            let totalProtein = 0;
+            let totalPrice = 0;
+
+            container.innerHTML = cart.map(item => {
+                const product = findProduct(item.productId);
+                if (!product) return '';
+                totalWeight += product.weight * item.qty;
+                totalProtein += product.protein * item.qty;
+                totalPrice += product.price * item.qty;
+
+                return `
+                    <div class="bg-slate-50 border border-blue-200/80 rounded-2xl p-3.5 flex items-center justify-between gap-3">
+                        <div class="space-y-1">
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider bg-blue-100 text-blue-800 px-2 py-0.5 rounded-md">
+                                    ${product.weight}g • ${product.protein}g Protein
+                                </span>
+                                <span class="inline-block text-[10px] font-bold bg-sky-100 text-sky-800 px-2 py-0.5 rounded-md">
+                                    ${escapeHtml(item.flavor)}
+                                </span>
+                            </div>
+                            <h4 class="font-display font-bold text-sm text-slate-900 leading-tight">${product.name}</h4>
+                            <p class="text-xs font-bold text-blue-700">${formatPrice(product.price * item.qty)}</p>
+                        </div>
+                        <div class="flex items-center gap-2 bg-white border border-blue-200 rounded-xl p-1 shrink-0">
+                            <button onclick="updateCartQty('${item.key}', -1)" class="w-7 h-7 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-600 font-bold">
+                                -
+                            </button>
+                            <span class="w-6 text-center text-xs font-extrabold text-slate-900">${item.qty}</span>
+                            <button onclick="updateCartQty('${item.key}', 1)" class="w-7 h-7 rounded-lg hover:bg-blue-50 flex items-center justify-center text-blue-700 font-bold">
+                                +
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            renderCartTotals(totalWeight, totalProtein, totalPrice);
+            lucide.createIcons();
+        }
+
+        function toggleCartDrawer(open) {
+            const overlay = document.getElementById('cart-overlay');
+            const drawer = document.getElementById('cart-drawer');
+            if (open) {
+                overlay.classList.remove('hidden');
+                requestAnimationFrame(() => drawer.classList.remove('translate-x-full'));
+            } else {
+                drawer.classList.add('translate-x-full');
+                setTimeout(() => overlay.classList.add('hidden'), 300);
+            }
+        }
+
+        // ==================== GOOGLE MAPS LOCATION PICKER ====================
+        let selectedLocation = null;
+        let pickerMap = null;
+        let googleTileLayer = null;
+        let fallbackTileLayer = null;
+        let pickerDraft = null;
+        let reverseTimer = null;
+        let reverseAbort = null;
+        let searchTimer = null;
+        let userLocationCircle = null;
+        let userLocationDot = null;
+        let gpsWatchId = null;
+        let hasCenteredOnGps = false;
+
+        const CAIRO_CENTER = [30.0444, 31.2357];
+        const NOMINATIM = 'https://nominatim.openstreetmap.org';
+
+        const GOOGLE_TILE_URLS = {
+            roadmap: 'https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}&hl=id',
+            hybrid: 'https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}&hl=id'
+        };
+        const FALLBACK_TILE_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+
+        function buildGoogleMapsUrl(lat, lng) {
+            return `https://www.google.com/maps/search/?api=1&query=${Number(lat).toFixed(6)},${Number(lng).toFixed(6)}`;
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text ?? '';
+            return div.innerHTML;
+        }
+
+        function setGoogleMapLayer(type) {
+            if (!pickerMap || !googleTileLayer) return;
+            googleTileLayer.setUrl(GOOGLE_TILE_URLS[type] || GOOGLE_TILE_URLS.roadmap);
+
+            const btnRoad = document.getElementById('btn-layer-roadmap');
+            const btnHybrid = document.getElementById('btn-layer-hybrid');
+            if (type === 'hybrid') {
+                btnHybrid.className = 'px-3 py-2 bg-blue-600 text-white transition-colors';
+                btnRoad.className = 'px-3 py-2 bg-white text-slate-700 hover:bg-slate-50 transition-colors';
+            } else {
+                btnRoad.className = 'px-3 py-2 bg-blue-600 text-white transition-colors';
+                btnHybrid.className = 'px-3 py-2 bg-white text-slate-700 hover:bg-slate-50 transition-colors';
+            }
+        }
+
+        function setPinSearchingState(isSearching, labelText, streetText) {
+            const ring = document.getElementById('pin-loading-ring');
+            if (ring) ring.classList.toggle('hidden', !isSearching);
+            if (labelText !== undefined) setText('pin-bubble-label', labelText);
+            if (streetText !== undefined) setText('pin-bubble-street', streetText);
+        }
+
+        function toggleGpsBanner(show) {
+            const banner = document.getElementById('gps-banner-box');
+            const switcher = document.getElementById('map-layer-switcher');
+            if (!banner || !switcher) return;
+            banner.classList.toggle('hidden', !show);
+            switcher.classList.toggle('top-24', show);
+            switcher.classList.toggle('top-3', !show);
+        }
+
+        function useManualMapMode() {
+            toggleGpsBanner(false);
+            setPinSearchingState(false, 'Pilih manual', 'Geser peta ke titik tujuan');
+            onMapMoved();
+        }
+
+        function openMapPicker() {
+            const modal = document.getElementById('map-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.getElementById('map-detail').value = selectedLocation?.detail || '';
+
+            if (!pickerMap) {
+                pickerMap = L.map('map-picker', { zoomControl: false }).setView(CAIRO_CENTER, 15);
+                fallbackTileLayer = L.tileLayer(FALLBACK_TILE_URL, {
+                    maxZoom: 19,
+                    opacity: 0.35,
+                    attribution: '&copy; OpenStreetMap'
+                }).addTo(pickerMap);
+                googleTileLayer = L.tileLayer(GOOGLE_TILE_URLS.roadmap, {
+                    maxZoom: 20,
+                    attribution: 'Data Peta &copy; Google Maps'
+                }).addTo(pickerMap);
+                googleTileLayer.on('tileerror', () => {
+                    if (fallbackTileLayer) fallbackTileLayer.setOpacity(1);
+                });
+                googleTileLayer.on('tileload', () => {
+                    if (fallbackTileLayer) fallbackTileLayer.setOpacity(0.35);
+                });
+                pickerMap.on('movestart', () => {
+                    setPinSearchingState(true, 'Titik pengantaran', 'Menggeser peta...');
+                });
+                pickerMap.on('moveend', onMapMoved);
+            }
+
+            setTimeout(() => {
+                pickerMap.invalidateSize();
+                if (selectedLocation) {
+                    toggleGpsBanner(false);
+                    pickerMap.setView([selectedLocation.lat, selectedLocation.lng], 17);
+                    onMapMoved();
+                } else {
+                    hasCenteredOnGps = false;
+                    requestAndCenterGPS(true);
+                }
+            }, 80);
+
+            lucide.createIcons();
+        }
+
+        function closeMapPicker() {
+            const modal = document.getElementById('map-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            hideSearchResults();
+            stopGpsWatcher();
+        }
+
+        function fetchCustomerGPS() {
+            return new Promise((resolve, reject) => {
+                if (!navigator.geolocation) {
+                    reject({ code: 2 });
+                    return;
+                }
+                navigator.geolocation.getCurrentPosition(
+                    pos => resolve({ lat: pos.coords.latitude, lng: pos.coords.longitude }),
+                    err => {
+                        if (err.code === 1) {
+                            reject(err);
+                            return;
+                        }
+                        navigator.geolocation.getCurrentPosition(
+                            pos2 => resolve({ lat: pos2.coords.latitude, lng: pos2.coords.longitude }),
+                            err2 => reject(err2),
+                            { enableHighAccuracy: false, timeout: 6000, maximumAge: 60000 }
+                        );
+                    },
+                    { enableHighAccuracy: true, timeout: 6000, maximumAge: 0 }
+                );
+            });
+        }
+
+        function startGpsWatcher() {
+            if (!navigator.geolocation || gpsWatchId !== null) return;
+            gpsWatchId = navigator.geolocation.watchPosition(
+                pos => {
+                    const lat = pos.coords.latitude;
+                    const lng = pos.coords.longitude;
+                    toggleGpsBanner(false);
+
+                    if (pickerMap) {
+                        markUserGpsPosition(lat, lng);
+                        if (!hasCenteredOnGps) {
+                            hasCenteredOnGps = true;
+                            pickerMap.flyTo([lat, lng], 17, { duration: 0.9 });
+                            showToast('Lokasi aktif & terdeteksi!');
+                        }
+                    }
+                },
+                () => {},
+                { enableHighAccuracy: true, maximumAge: 5000 }
+            );
+        }
+
+        function stopGpsWatcher() {
+            if (gpsWatchId !== null && navigator.geolocation) {
+                navigator.geolocation.clearWatch(gpsWatchId);
+                gpsWatchId = null;
+            }
+        }
+
+        function retryGpsOnReturn() {
+            const modal = document.getElementById('map-modal');
+            if (!modal || modal.classList.contains('hidden')) return;
+            if (!hasCenteredOnGps) {
+                requestAndCenterGPS(true);
+            }
+        }
+        window.addEventListener('focus', retryGpsOnReturn);
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') retryGpsOnReturn();
+        });
+
+        function markUserGpsPosition(lat, lng) {
+            if (!pickerMap) return;
+            if (userLocationCircle) pickerMap.removeLayer(userLocationCircle);
+            if (userLocationDot) pickerMap.removeLayer(userLocationDot);
+
+            userLocationCircle = L.circle([lat, lng], {
+                radius: 40,
+                color: '#2563eb',
+                fillColor: '#3b82f6',
+                fillOpacity: 0.15,
+                weight: 1.5
+            }).addTo(pickerMap);
+
+            userLocationDot = L.circleMarker([lat, lng], {
+                radius: 7,
+                color: '#ffffff',
+                weight: 2.5,
+                fillColor: '#2563eb',
+                fillOpacity: 1
+            }).addTo(pickerMap);
+        }
+
+        async function requestAndCenterGPS(isAutoOnOpen = false) {
+            startGpsWatcher();
+
+            try {
+                const coords = await fetchCustomerGPS();
+                hasCenteredOnGps = true;
+                toggleGpsBanner(false);
+
+                if (pickerMap) {
+                    pickerMap.invalidateSize();
+                    markUserGpsPosition(coords.lat, coords.lng);
+                    pickerMap.flyTo([coords.lat, coords.lng], 17, { duration: 0.9 });
+                }
+                if (!isAutoOnOpen) {
+                    showToast('Lokasi aktif & ditemukan!');
+                }
+            } catch (err) {
+                setText('gps-banner-title', 'Aktifkan lokasi Anda atau pilih manual');
+                setText('gps-banner-sub', 'Nyalakan GPS perangkat Anda untuk deteksi otomatis, atau geser peta secara manual.');
+                setPinSearchingState(false, 'Lokasi belum aktif', 'Aktifkan lokasi atau pilih manual');
+                toggleGpsBanner(true);
+                if (pickerMap && !pickerDraft) {
+                    onMapMoved();
+                }
+                lucide.createIcons();
+            }
+        }
+
+        function onMapMoved() {
+            if (!pickerMap) return;
+            const c = pickerMap.getCenter();
+            pickerDraft = { lat: c.lat, lng: c.lng, address: null, shortName: null };
+            setText('map-coords-label', `${c.lat.toFixed(6)}, ${c.lng.toFixed(6)}`);
+            setText('map-address', 'Memuat alamat lokasi...');
+            setPinSearchingState(true, 'Titik pengantaran', 'Memuat nama jalan...');
+            document.getElementById('map-confirm-btn').disabled = false;
+
+            clearTimeout(reverseTimer);
+            reverseTimer = setTimeout(() => reverseGeocode(c.lat, c.lng), 500);
+        }
+
+        async function reverseGeocode(lat, lng) {
+            if (reverseAbort) reverseAbort.abort();
+            reverseAbort = new AbortController();
+            try {
+                const url = `${NOMINATIM}/reverse?format=json&zoom=18&addressdetails=1&accept-language=id,en&lat=${lat}&lon=${lng}`;
+                const res = await fetch(url, { signal: reverseAbort.signal });
+                const data = await res.json();
+                if (pickerDraft && pickerDraft.lat === lat && pickerDraft.lng === lng) {
+                    const addr = data.address || {};
+                    const road = addr.road || addr.pedestrian || addr.suburb || addr.neighbourhood || addr.city_district || '';
+                    const houseNo = addr.house_number ? ` No. ${addr.house_number}` : '';
+                    const shortLabel = road ? `${road}${houseNo}` : (data.display_name ? data.display_name.split(',')[0] : `${lat.toFixed(5)}, ${lng.toFixed(5)}`);
+
+                    pickerDraft.address = data.display_name || null;
+                    pickerDraft.shortName = shortLabel;
+                    setText('map-address', pickerDraft.address || `Koordinat Google Maps: ${lat.toFixed(6)}, ${lng.toFixed(6)}`);
+                    setPinSearchingState(false, 'Titik pengantaran', shortLabel);
+                }
+            } catch (err) {
+                if (err.name === 'AbortError') return;
+                if (pickerDraft) {
+                    const fallbackLabel = `${lat.toFixed(5)}, ${lng.toFixed(5)}`;
+                    pickerDraft.address = null;
+                    pickerDraft.shortName = fallbackLabel;
+                    setText('map-address', `Koordinat Google Maps: ${lat.toFixed(6)}, ${lng.toFixed(6)}`);
+                    setPinSearchingState(false, 'Titik pengantaran', fallbackLabel);
+                }
+            }
+        }
+
+        async function searchAddress() {
+            const q = getValue('map-search');
+            if (q.length < 3) {
+                hideSearchResults();
+                return;
+            }
+            try {
+                const url = `${NOMINATIM}/search?format=json&limit=5&countrycodes=eg&accept-language=id,en&q=${encodeURIComponent(q)}`;
+                const res = await fetch(url);
+                const data = await res.json();
+                renderSearchResults(data);
+            } catch (err) {
+                showToast('Pencarian lokasi gagal. Coba lagi.', 'warning');
+            }
+        }
+
+        function renderSearchResults(items) {
+            const box = document.getElementById('map-search-results');
+            if (!items.length) {
+                box.innerHTML = `<p class="px-3.5 py-2.5 text-xs text-slate-500">Lokasi tidak ditemukan.</p>`;
+                box.classList.remove('hidden');
+                return;
+            }
+            box.innerHTML = items.map(item => `
+                <button type="button" onclick="pickSearchResult(${Number(item.lat)}, ${Number(item.lon)})" class="w-full text-left px-3.5 py-2.5 text-xs text-slate-700 hover:bg-blue-50 flex items-start gap-2">
+                    <i data-lucide="map-pin" class="w-3.5 h-3.5 text-blue-600 shrink-0 mt-0.5"></i>
+                    <span>${escapeHtml(item.display_name)}</span>
+                </button>
+            `).join('');
+            box.classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function pickSearchResult(lat, lng) {
+            hideSearchResults();
+            toggleGpsBanner(false);
+            pickerMap.setView([lat, lng], 17);
+        }
+
+        function hideSearchResults() {
+            document.getElementById('map-search-results')?.classList.add('hidden');
+        }
+
+        const mapSearchInput = document.getElementById('map-search');
+        mapSearchInput.addEventListener('input', () => {
+            clearTimeout(searchTimer);
+            searchTimer = setTimeout(searchAddress, 500);
+        });
+        mapSearchInput.addEventListener('keydown', e => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                clearTimeout(searchTimer);
+                searchAddress();
+            }
+        });
+
+        function saveLocation(loc, persist = true) {
+            selectedLocation = loc;
+            const gmapsUrl = buildGoogleMapsUrl(loc.lat, loc.lng);
+            selectedLocation.googleMapsUrl = gmapsUrl;
+
+            setText('location-status', `Titik Google Maps: ${loc.address}${loc.detail ? ' (' + loc.detail + ')' : ''}`);
+
+            const previewLink = document.getElementById('gmaps-preview-link');
+            if (previewLink) {
+                previewLink.href = gmapsUrl;
+                previewLink.classList.remove('hidden');
+                previewLink.classList.add('inline-flex');
+            }
+
+            const addrField = document.getElementById('cust-address');
+            if (addrField && !addrField.value.trim()) {
+                addrField.value = loc.detail ? `${loc.address} (${loc.detail})` : loc.address;
+            }
+
+            if (persist) {
+                try {
+                    localStorage.setItem(STORAGE_KEYS.LOCATION, JSON.stringify(selectedLocation));
+                } catch (e) {}
+                saveCustomerFieldsToStorage();
+            }
+        }
+
+        function confirmMapPicker() {
+            if (!pickerDraft) return;
+            const detail = getValue('map-detail');
+            const address = pickerDraft.address || `Titik ${pickerDraft.lat.toFixed(6)}, ${pickerDraft.lng.toFixed(6)}`;
+            saveLocation({ lat: pickerDraft.lat, lng: pickerDraft.lng, address, detail }, true);
+            closeMapPicker();
+            showToast('Titik Google Maps tersimpan!');
+        }
+
+        function checkoutWhatsApp() {
+            if (cart.length === 0) return;
+
+            const requiredFields = [
+                ['cust-name', 'Mohon isi Nama Customer terlebih dahulu!'],
+                ['cust-phone', 'Mohon isi Nomor WhatsApp / Telepon!'],
+                ['cust-address', 'Mohon isi Alamat Lengkap pengiriman!'],
+            ];
+            for (const [id, message] of requiredFields) {
+                if (!getValue(id)) {
+                    showToast(message, 'warning');
+                    document.getElementById(id).focus();
+                    return;
+                }
+            }
+
+            if (!selectedLocation) {
+                showToast('Mohon pilih titik lokasi pengantaran di Google Maps!', 'warning');
+                openMapPicker();
+                return;
+            }
+
+            const custName = getValue('cust-name');
+            const custPhone = getValue('cust-phone');
+            const custAddress = getValue('cust-address');
+            const note = getValue('order-note');
+            const mapsLink = selectedLocation.googleMapsUrl || buildGoogleMapsUrl(selectedLocation.lat, selectedLocation.lng);
+
+            let totalPrice = 0;
+            let totalProtein = 0;
+            const lines = cart.map((item, index) => {
+                const p = findProduct(item.productId);
+                const sub = p.price * item.qty;
+                totalPrice += sub;
+                totalProtein += p.protein * item.qty;
+                return `${index + 1}. ${p.name} ${p.weight}g (${item.flavor}) x ${item.qty} = ${formatPrice(sub)}`;
+            });
+
+            let message = `Halo *Provit*! Saya ingin memesan paket dada ayam fillet sehat:\n\n`;
+            message += `*DATA PEMESAN*\n`;
+            message += `• Nama: ${custName}\n`;
+            message += `• No. HP/WA: ${custPhone}\n`;
+            message += `• Alamat: ${custAddress}\n`;
+            message += `• Titik Lokasi: ${selectedLocation.address}${selectedLocation.detail ? ' (' + selectedLocation.detail + ')' : ''}\n`;
+            message += `• Google Maps: ${mapsLink}\n`;
+            message += `\n*DETAIL PESANAN*\n`;
+            message += lines.join('\n');
+            message += `\n\n*Total Protein:* ${totalProtein}g\n`;
+            message += `*Total Pembayaran:* ${formatPrice(totalPrice)}\n`;
+            if (note) {
+                message += `*Catatan:* ${note}\n`;
+            }
+            message += `\nMohon info ketersediaan stok & pengiriman ya. Terima kasih!`;
+
+            const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+            resetCartAndCustomerAfterCheckout();
+            showToast('Pesanan dikirim ke WhatsApp & keranjang di-reset.');
+        }
+
+        window.addEventListener('storage', e => {
+            if (e.key === STORAGE_KEYS.CART) {
+                loadCartFromStorage();
+                updateCartUI();
+            } else if (e.key === STORAGE_KEYS.CUSTOMER) {
+                loadCustomerFieldsFromStorage();
+            } else if (e.key === STORAGE_KEYS.LOCATION) {
+                loadLocationFromStorage();
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadCartFromStorage();
+            loadCustomerFieldsFromStorage();
+            loadLocationFromStorage();
+
+            renderProducts();
+            renderWeeklyFlavorGroup();
+            updateCartUI();
+
+            ['cust-name', 'cust-phone', 'cust-address', 'order-note'].forEach(id => {
+                document.getElementById(id)?.addEventListener('input', saveCustomerFieldsToStorage);
+            });
+
+            if (new URLSearchParams(window.location.search).get('cart') === '1') {
+                toggleCartDrawer(true);
+            }
+
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>

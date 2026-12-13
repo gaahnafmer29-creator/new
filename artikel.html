@@ -801,6 +801,7 @@
         let selectedLocation = null;
         let pickerMap = null;
         let googleTileLayer = null;
+        let fallbackTileLayer = null;
         let pickerDraft = null;
         let reverseTimer = null;
         let reverseAbort = null;
@@ -817,6 +818,7 @@
             roadmap: 'https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}&hl=id',
             hybrid: 'https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}&hl=id'
         };
+        const FALLBACK_TILE_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 
         function buildGoogleMapsUrl(lat, lng) {
             return `https://www.google.com/maps/search/?api=1&query=${Number(lat).toFixed(6)},${Number(lng).toFixed(6)}`;
@@ -873,10 +875,21 @@
 
             if (!pickerMap) {
                 pickerMap = L.map('map-picker', { zoomControl: false }).setView(CAIRO_CENTER, 15);
+                fallbackTileLayer = L.tileLayer(FALLBACK_TILE_URL, {
+                    maxZoom: 19,
+                    opacity: 0.35,
+                    attribution: '&copy; OpenStreetMap'
+                }).addTo(pickerMap);
                 googleTileLayer = L.tileLayer(GOOGLE_TILE_URLS.roadmap, {
                     maxZoom: 20,
                     attribution: 'Data Peta &copy; Google Maps'
                 }).addTo(pickerMap);
+                googleTileLayer.on('tileerror', () => {
+                    if (fallbackTileLayer) fallbackTileLayer.setOpacity(1);
+                });
+                googleTileLayer.on('tileload', () => {
+                    if (fallbackTileLayer) fallbackTileLayer.setOpacity(0.35);
+                });
                 pickerMap.on('movestart', () => {
                     setPinSearchingState(true, 'Titik pengantaran', 'Menggeser peta...');
                 });
@@ -1038,7 +1051,7 @@
             if (reverseAbort) reverseAbort.abort();
             reverseAbort = new AbortController();
             try {
-                const url = `${NOMINATIM}/reverse?format=json&zoom=18&addressdetails=1&accept-language=id&lat=${lat}&lon=${lng}`;
+                const url = `${NOMINATIM}/reverse?format=json&zoom=18&addressdetails=1&accept-language=id,en&lat=${lat}&lon=${lng}`;
                 const res = await fetch(url, { signal: reverseAbort.signal });
                 const data = await res.json();
                 if (pickerDraft && pickerDraft.lat === lat && pickerDraft.lng === lng) {
@@ -1071,7 +1084,7 @@
                 return;
             }
             try {
-                const url = `${NOMINATIM}/search?format=json&limit=5&countrycodes=eg&accept-language=id&q=${encodeURIComponent(q)}`;
+                const url = `${NOMINATIM}/search?format=json&limit=5&countrycodes=eg&accept-language=id,en&q=${encodeURIComponent(q)}`;
                 const res = await fetch(url);
                 const data = await res.json();
                 renderSearchResults(data);
